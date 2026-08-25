@@ -57,7 +57,7 @@ export default function Scene5Chapter4() {
           return (
             <div
               key={card.id}
-              className="h-84 w-full perspective-1000 cursor-pointer"
+              className="h-96 w-full perspective-1000 cursor-pointer"
               onClick={() => handleFlip(card.id)}
             >
               <motion.div
