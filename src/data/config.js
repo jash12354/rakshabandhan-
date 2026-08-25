@@ -74,39 +74,39 @@ export const CONFIG = {
     questions: [
       {
         id: "q1",
-        question: "Who steals food from the fridge first?",
-        jashResponse: "Jash claims it was just 'quality testing'! 🍕",
-        tanviResponse: "Tanvi says it's not stealing if it's family! 🍰"
+        question: "Who eats more?",
+        jashResponse: "Jash claims he's just maintaining his metabolism! 🍕",
+        tanviResponse: "Tanvi swears her appetite is purely legendary! 🍰"
       },
       {
         id: "q2",
+        question: "Who eats like an animal? 😂",
+        jashResponse: "Jash says speed-eating is a recognized sport! 🦁",
+        tanviResponse: "Tanvi admits snacks stand no chance around her! 🍕"
+      },
+      {
+        id: "q3",
         question: "Who starts the silly arguments?",
         jashResponse: "Jash says he was merely making a logical point! 😤",
         tanviResponse: "Tanvi claims Jash pushed her buttons first! 🙄"
       },
       {
-        id: "q3",
-        question: "Who instantly says 'I didn't do it'?",
-        jashResponse: "Jash's reflex reaction is 100% innocence! 😇",
-        tanviResponse: "Tanvi has her lawyer defense ready immediately! ⚖️"
-      },
-      {
         id: "q4",
-        question: "Who gets blamed by parents first?",
-        jashResponse: "Jash believes he is the permanent scapegoat! 🎯",
-        tanviResponse: "Tanvi swears she gets unfairly interrogated! 🔍"
-      },
-      {
-        id: "q5",
         question: "Who wins 99% of the arguments?",
         jashResponse: "Jash pretends to lose just to keep the peace! 🕊️",
         tanviResponse: "Tanvi wins through sheer persistence and drama! 👑"
       },
       {
-        id: "q6",
+        id: "q5",
         question: "Who secretly cares more?",
         jashResponse: "Jash will protect Tanvi no matter what! 💪",
         tanviResponse: "Tanvi's love is unconditional and forever! ❤️"
+      },
+      {
+        id: "q6",
+        question: "Who is useless? 😂",
+        jashResponse: "Jash is useless at chores, but priceless at heart! 👑",
+        tanviResponse: "Tanvi is useless at taking advice, but priceless as a sister! 💕"
       }
     ],
     verdict: {
