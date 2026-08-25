@@ -1,0 +1,152 @@
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import confetti from 'canvas-confetti';
+import { Lock, Unlock, Sparkles } from 'lucide-react';
+import { CONFIG } from '../data/config';
+
+export default function Scene7Chapter6() {
+  const [message, setMessage] = useState('');
+  const [isSealed, setIsSealed] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
+
+  useEffect(() => {
+    const savedMsg = localStorage.getItem('rakhi_future_capsule_msg');
+    if (savedMsg) {
+      setMessage(savedMsg);
+      setIsSealed(true);
+    }
+  }, []);
+
+  const handleSeal = (e) => {
+    e.preventDefault();
+    if (!message.trim()) return;
+
+    localStorage.setItem('rakhi_future_capsule_msg', message);
+    setIsSealed(true);
+
+    confetti({
+      particleCount: 60,
+      spread: 70,
+      origin: { y: 0.6 },
+      colors: ['#ffe599', '#d4af37', '#f59e0b']
+    });
+  };
+
+  const handleUnseal = () => {
+    setShowPreview(true);
+  };
+
+  return (
+    <section
+      id="chapter-6"
+      className="relative min-h-screen w-full py-20 px-4 sm:px-8 bg-gradient-to-b from-plum-950 via-royal-900/40 to-plum-950 flex flex-col items-center justify-center overflow-hidden"
+    >
+      <div className="text-center max-w-3xl mx-auto mb-12 relative z-10">
+        <span className="text-xs uppercase tracking-[0.3em] text-gold/80 font-mono block mb-2">
+          CHAPTER {CONFIG.chapter6.number}
+        </span>
+        <h2 className="text-3xl sm:text-5xl font-serif font-bold gold-gradient-text mb-4">
+          {CONFIG.chapter6.title}
+        </h2>
+        <p className="text-ivory-warm/80 font-serif text-sm sm:text-base italic">
+          "{CONFIG.chapter6.subtitle}"
+        </p>
+        <div className="w-20 h-[1px] bg-gold/50 mx-auto mt-4" />
+      </div>
+
+      <div className="max-w-xl w-full z-10">
+        <div className="glass-card-gold p-8 sm:p-12 rounded-3xl border-gold shadow-2xl text-center relative overflow-hidden">
+          <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-gold text-xs font-mono mb-6">
+            <Sparkles className="w-3.5 h-3.5 text-gold animate-pulse" />
+            <span>{CONFIG.chapter6.capsuleLabel}</span>
+          </div>
+
+          <p className="text-lg font-serif text-ivory mb-6">
+            "{CONFIG.chapter6.capsuleTagline}"
+          </p>
+
+          <AnimatePresence mode="wait">
+            {!isSealed ? (
+              <motion.form
+                key="form"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onSubmit={handleSeal}
+                className="space-y-4"
+              >
+                <textarea
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder={CONFIG.chapter6.placeholder}
+                  rows={5}
+                  required
+                  className="w-full p-4 rounded-2xl bg-plum-950/80 border border-gold/30 text-ivory placeholder-gold/30 focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold text-sm font-sans resize-none"
+                />
+
+                <button
+                  type="submit"
+                  className="w-full py-4 rounded-2xl bg-gradient-to-r from-gold-dark via-gold to-gold-amber text-plum-950 font-serif font-bold text-sm tracking-widest uppercase shadow-gold-glow cursor-pointer hover:scale-[1.02] transition-transform flex items-center justify-center space-x-2 border border-gold-light min-h-[48px]"
+                >
+                  <Lock className="w-4 h-4" />
+                  <span>{CONFIG.chapter6.sealButton}</span>
+                </button>
+              </motion.form>
+            ) : (
+              <motion.div
+                key="sealed"
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="space-y-6"
+              >
+                <div className="w-16 h-16 bg-gold/20 rounded-full flex items-center justify-center mx-auto border border-gold shadow-gold-glow">
+                  <Lock className="w-8 h-8 text-gold animate-bounce" />
+                </div>
+
+                <h3 className="text-2xl font-serif font-bold gold-gradient-text">
+                  {CONFIG.chapter6.sealedText}
+                </h3>
+
+                {showPreview && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    className="p-4 rounded-2xl bg-plum-950/90 border border-gold/30 text-left text-sm text-ivory-warm/90 font-sans italic"
+                  >
+                    "{message}"
+                  </motion.div>
+                )}
+
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                  {!showPreview && (
+                    <button
+                      onClick={handleUnseal}
+                      className="px-6 py-2.5 rounded-full bg-gold/10 hover:bg-gold/20 text-gold border border-gold/40 text-xs font-serif font-bold tracking-wider uppercase transition-all flex items-center space-x-2 cursor-pointer min-h-[44px]"
+                    >
+                      <Unlock className="w-3.5 h-3.5" />
+                      <span>{CONFIG.chapter6.reopenButton}</span>
+                    </button>
+                  )}
+
+                  <button
+                    onClick={() => {
+                      setIsSealed(false);
+                      setShowPreview(false);
+                    }}
+                    className="px-6 py-2.5 rounded-full text-gold/60 hover:text-gold text-xs font-serif tracking-wider uppercase underline cursor-pointer min-h-[44px]"
+                  >
+                    Edit Message
+                  </button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          <p className="text-[10px] text-gold/40 font-mono mt-8">
+            {CONFIG.chapter6.disclaimer}
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
