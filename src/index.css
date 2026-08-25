@@ -4,9 +4,10 @@
 
 @layer base {
   body {
-    background-color: #0f0514;
+    background-color: #0d0312;
     color: #fdfbf7;
     font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4, .font-serif-heading {
@@ -14,29 +15,76 @@
   }
 }
 
+/* 3D Perspective & Depth Helpers */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.perspective-2000 {
+  perspective: 2000px;
+}
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Metallic Gold Typography & Sheen Effect */
 .gold-gradient-text {
-  background: linear-gradient(135deg, #fff3d1 0%, #d4af37 50%, #aa7c11 100%);
+  background: linear-gradient(135deg, #fff8e1 0%, #ffe599 25%, #d4af37 50%, #aa7c11 75%, #fff3d1 100%);
+  background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  animation: shine 8s linear infinite;
 }
 
-.gold-border-glow {
-  border: 1px solid rgba(212, 175, 55, 0.4);
-  box-shadow: 0 0 15px rgba(212, 175, 55, 0.2), inset 0 0 15px rgba(212, 175, 55, 0.1);
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
 }
 
-.glass-card {
-  background: rgba(26, 9, 36, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(212, 175, 55, 0.25);
+/* Physical & Glassmorphism Surfaces */
+.glass-card-3d {
+  background: linear-gradient(135deg, rgba(35, 10, 48, 0.75) 0%, rgba(18, 5, 26, 0.85) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.6),
+    inset 0 1px 2px rgba(255, 243, 209, 0.3),
+    0 0 15px rgba(212, 175, 55, 0.1);
 }
 
 .glass-card-gold {
-  background: linear-gradient(135deg, rgba(42, 4, 18, 0.7) 0%, rgba(26, 9, 36, 0.8) 100%);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(212, 175, 55, 0.35);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 243, 209, 0.3);
+  background: linear-gradient(145deg, rgba(42, 4, 18, 0.85) 0%, rgba(26, 9, 36, 0.9) 100%);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.7),
+    inset 0 1px 1px rgba(255, 243, 209, 0.4),
+    0 0 25px rgba(212, 175, 55, 0.15);
+}
+
+.gold-button-3d {
+  background: linear-gradient(180deg, #ffe599 0%, #d4af37 60%, #997a15 100%);
+  box-shadow:
+    0 6px 0 #665007,
+    0 12px 25px rgba(212, 175, 55, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.6);
+  transition: all 0.15s ease-out;
+}
+
+.gold-button-3d:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 2px 0 #665007,
+    0 4px 10px rgba(212, 175, 55, 0.3);
+}
+
+.fog-layer {
+  background: radial-gradient(circle at 50% 50%, rgba(62, 22, 86, 0.25) 0%, rgba(13, 3, 18, 0.95) 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {
